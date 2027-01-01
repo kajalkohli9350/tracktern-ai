@@ -88,3 +88,14 @@
     flex-direction: row;
   }
 }
+
+/* Colour accents */
+.navbar { border-bottom: 1px solid #eeecf7; }
+.navbar .logo span { color: #17132b !important; }
+.navbar .logo { background: linear-gradient(92deg, #7c3aed, #db2777, #ea580c); -webkit-background-clip: text; background-clip: text; color: transparent; font: 700 1.6rem "Space Grotesk", "Segoe UI", sans-serif; }
+.navbar .logo span { -webkit-text-fill-color: #17132b; }
+.nav-links { align-items: center; font: 600 1rem Inter, "Segoe UI", sans-serif; }
+.nav-links a:hover { color: #7c3aed; }
+.nav-links a[href="/register"] { color: #fff; padding: 9px 20px; border-radius: 10px; background: linear-gradient(95deg, #4f46e5, #9333ea 55%, #db2777); }
+@media (max-width: 900px) { .nav-links { z-index: 10; align-items: stretch; } }
+@media (max-width: 480px) { .navbar { padding: 0 20px; } }

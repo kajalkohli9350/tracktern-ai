@@ -1,87 +1,64 @@
-import Navbar from "../components/Navbar";
-import "./Register.css";
-import { Link } from "react-router-dom";
 import { useState } from "react";
-import axios from "axios";
+import { Link, useNavigate } from "react-router-dom";
+import Navbar from "../components/Navbar";
+import { ErrorNote } from "../components/Ui";
+import api, { messageOf } from "../lib/api";
+import { saveSession } from "../lib/session";
 
 function Register() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    password: "",
-  });
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const navigate = useNavigate();
+  const [form, setForm] = useState({ name: "", email: "", password: "", confirmPassword: "" });
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = async (e) => {
+  const submit = async (e) => {
     e.preventDefault();
-
+    if (form.password !== form.confirmPassword) {
+      setError("The two passwords are different.");
+      return;
+    }
+    setBusy(true);
+    setError("");
     try {
-      const res = await axios.post(
-        "https://tracktern-ai.onrender.com/api/auth/register",
-        formData,
-      );
-
-      alert("Registration Successful");
-
-      console.log(res.data);
-    } catch (error) {
-      alert(error.response.data.message);
+      const { name, email, password } = form;
+      const res = await api.post("/auth/register", { name, email, password });
+      saveSession(res.data);
+      navigate("/dashboard");
+    } catch (err) {
+      setError(messageOf(err));
+      setBusy(false);
     }
   };
 
   return (
     <>
       <Navbar />
-
-      <div className="register-container">
-        <div className="register-form" style={{ maxWidth: "500px" }}>
-          <h2>Register</h2>
-
-          <input
-            type="text"
-            placeholder="Full Name"
-            name="name"
-            value={formData.name}
-            onChange={handleChange}
-          />
-
-          <input
-            type="email"
-            placeholder="Email"
-            name="email"
-            value={formData.email}
-            onChange={handleChange}
-          />
-
-          <input
-            type="password"
-            placeholder="Password"
-            name="password"
-            value={formData.password}
-            onChange={handleChange}
-          />
-
-          <input
-            type="password"
-            placeholder="Confirm Password"
-            name="confirmPassword"
-            value={formData.confirmPassword}
-            onChange={handleChange}
-          />
-
-          <button className="registerbutton" onClick={handleSubmit}>
-            Register
-          </button>
-
-          <p className="toggle-auth">
-            Already have an account? <Link to="/login">Login</Link>
+      <div className="auth">
+        <form onSubmit={submit}>
+          <h1>Create account</h1>
+          <label className="field">
+            <span>Full name</span>
+            <input name="name" autoComplete="name" required value={form.name} onChange={change} />
+          </label>
+          <label className="field">
+            <span>Email</span>
+            <input type="email" name="email" autoComplete="email" required value={form.email} onChange={change} />
+          </label>
+          <label className="field">
+            <span>Password, at least 8 characters</span>
+            <input type="password" name="password" autoComplete="new-password" minLength={8} required value={form.password} onChange={change} />
+          </label>
+          <label className="field">
+            <span>Confirm password</span>
+            <input type="password" name="confirmPassword" autoComplete="new-password" required value={form.confirmPassword} onChange={change} />
+          </label>
+          <ErrorNote>{error}</ErrorNote>
+          <button className="btn" disabled={busy}>{busy ? "Creating account…" : "Create account"}</button>
+          <p>
+            Already have an account? <Link to="/login">Log in</Link>
           </p>
-        </div>
+        </form>
       </div>
     </>
   );

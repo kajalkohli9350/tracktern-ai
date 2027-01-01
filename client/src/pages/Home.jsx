@@ -1,167 +1,190 @@
-import Navbar from "../components/Navbar";
-import "./Home.css";
 import { Link } from "react-router-dom";
 import {
+  FaArrowRight,
+  FaBolt,
+  FaBookOpen,
   FaBriefcase,
+  FaChartLine,
+  FaCheck,
+  FaFileAlt,
   FaMicrophoneAlt,
   FaRobot,
-  FaChartLine,
 } from "react-icons/fa";
+import Navbar from "../components/Navbar";
+import "./Home.css";
+
+const FEATURES = [
+  { icon: FaBriefcase, tone: "indigo", title: "Application tracker", text: "Keep every role, status, date and note in one place. Paste a job post and the company, role and skills are filled in." },
+  { icon: FaFileAlt, tone: "pink", title: "Resume match", text: "See how well you fit a role, with a quote from your own documents as proof for each skill." },
+  { icon: FaRobot, tone: "violet", title: "AI assistant", text: "Ask about your applications and documents. Answers show their source, and it says so when there is no proof." },
+  { icon: FaMicrophoneAlt, tone: "orange", title: "Mock interviews", text: "Practise questions built from the job post. Each answer is scored on four points, with a next step." },
+  { icon: FaBookOpen, tone: "teal", title: "Knowledge base", text: "Add your resume, project files and notes. You choose which of them the AI may use." },
+  { icon: FaChartLine, tone: "sky", title: "Smart dashboard", text: "See your pipeline, your next interview and suggested follow-ups that you approve or skip." },
+];
+
+const STEPS = [
+  { tone: "indigo", title: "Add your documents", text: "Upload your resume as a PDF or paste it, then add projects and notes." },
+  { tone: "pink", title: "Save each application", text: "Paste the job post and get your match score right away." },
+  { tone: "orange", title: "Improve and practise", text: "Use resume lines backed by proof, and rehearse likely questions." },
+  { tone: "teal", title: "Follow through", text: "Update statuses and use ready drafts to follow up on time." },
+];
+
+const FAQ = [
+  ["How is the match score calculated?", "Required skills count for 50 points, proof from your projects for 30, and wording shared with the job post for 20."],
+  ["Will the AI invent experience for my resume?", "A resume line is suggested only when one of your projects or notes already proves the skill. You decide whether to use it."],
+  ["Does it send emails for me?", "No. It writes a draft that you read, edit and send yourself."],
+  ["What if I delete an application by mistake?", "You can undo the delete. Deleted applications are kept for one day."],
+];
+
+const ROWS = [
+  ["Northwind Labs", "Frontend Intern", "applied", "Applied"],
+  ["Bluepeak", "React Developer", "interview", "Interview"],
+  ["Kitebase", "SDE Intern", "offer", "Offer"],
+];
+
+function SectionHead({ eyebrow, title, text }) {
+  return (
+    <header className="lp-head">
+      <span className="lp-eyebrow">{eyebrow}</span>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </header>
+  );
+}
 
 function Home() {
   return (
-    <>
+    <div className="lp">
       <Navbar />
-      <div className="home-page">
-        <section className="landing-hero">
-        <div className="hero-content">
-          <h1>
-            Track Jobs Smarter. <br />
-            Prepare Better. <br />
-            <span>Get Hired Faster.</span>
-          </h1>
 
-          <p>
-            Manage applications, track interview progress, and stay organized
-            during your internship and placement journey.
-          </p>
-
-          <div className="hero-actions">
-            <Link to="/register" className="primary-btn">
-              Get Started Free
-            </Link>
-
-            <a href="#preview" className="secondary-btn">
-              Watch Demo
-            </a>
-          </div>
-        </div>
-
-        <div className="hero-preview">
-          <div className="preview-card-big">
-            <div className="preview-header">
-              <h3>Your Dashboard</h3>
-              <span>Live</span>
+      <main>
+        <section className="lp-hero">
+          <div className="lp-wrap lp-split">
+            <div>
+              <span className="lp-pill"><FaBolt aria-hidden="true" /> Built for internship and placement season</span>
+              <h1>
+                Track every application. <span className="lp-gradient">Walk into interviews prepared.</span>
+              </h1>
+              <p className="lp-lead">
+                Tracktern AI brings your applications, resume and interview practice together, and shows the proof behind its advice.
+              </p>
+              <div className="lp-actions">
+                <Link to="/register" className="lp-btn lp-btn-main">Get started free <FaArrowRight aria-hidden="true" /></Link>
+                <a href="#features" className="lp-btn lp-btn-soft">Explore features</a>
+              </div>
+              <ul className="lp-checks">
+                {["Works without an AI key", "Every answer shows its source", "Nothing is sent for you"].map((item) => (
+                  <li key={item}><FaCheck aria-hidden="true" /> {item}</li>
+                ))}
+              </ul>
             </div>
 
-            <div className="preview-stats">
-              <div>
-                <h4>25</h4>
-                <p>Applications</p>
+            <figure className="lp-mock">
+              <figcaption><strong>Your dashboard</strong><span>Example data</span></figcaption>
+              <div className="lp-stats">
+                <div className="tone-indigo"><b>24</b>Applications</div>
+                <div className="tone-orange"><b>5</b>Interviews</div>
+                <div className="tone-teal"><b>2</b>Offers</div>
               </div>
-              <div>
-                <h4>5</h4>
-                <p>Interviews</p>
+              <div className="lp-rows">
+                {ROWS.map(([company, role, status, label]) => (
+                  <div key={company}>
+                    <p><strong>{company}</strong><small>{role}</small></p>
+                    <span className={`lp-status is-${status}`}>{label}</span>
+                  </div>
+                ))}
               </div>
-              <div>
-                <h4>2</h4>
-                <p>Offers</p>
+              <div className="lp-score">
+                <p><span>Resume match</span><strong>82 / 100</strong></p>
+                <div><i /></div>
+              </div>
+            </figure>
+          </div>
+        </section>
+
+        <section id="features" className="lp-section">
+          <div className="lp-wrap">
+            <SectionHead eyebrow="Features" title="Everything your job search needs" text="Six tools that share the same data, so you enter things once." />
+            <div className="lp-grid lp-three">
+              {FEATURES.map(({ icon: Icon, tone, title, text }) => (
+                <article key={title} className={`lp-card tone-${tone}`}>
+                  <span className="lp-icon"><Icon aria-hidden="true" /></span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="lp-section lp-tinted">
+          <div className="lp-wrap">
+            <SectionHead eyebrow="How it works" title="From first application to offer" />
+            <ol className="lp-grid lp-four">
+              {STEPS.map(({ tone, title, text }, i) => (
+                <li key={title} className={`lp-card lp-step tone-${tone}`}>
+                  <span className="lp-number">{i + 1}</span>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="lp-section">
+          <div className="lp-wrap lp-split">
+            <div>
+              <span className="lp-eyebrow">Proof, not guesswork</span>
+              <h2 className="lp-title">Advice you can check</h2>
+              <p className="lp-lead">
+                Every point in an answer quotes one of your documents or records. A point without a real quote is removed.
+              </p>
+            </div>
+            <div className="lp-chat">
+              <p className="lp-question">Do I have experience with React?</p>
+              <div className="lp-answer">
+                <p>Yes. You built a project with it.</p>
+                <blockquote>“Built a placement tracker using React and Express.”</blockquote>
+                <span>Source: Resume · Example</span>
               </div>
             </div>
-
-            <div className="mini-chart">
-              <span style={{ height: "45%" }}></span>
-              <span style={{ height: "65%" }}></span>
-              <span style={{ height: "50%" }}></span>
-              <span style={{ height: "85%" }}></span>
-              <span style={{ height: "70%" }}></span>
-            </div>
           </div>
+        </section>
+
+        <section className="lp-section lp-tinted">
+          <div className="lp-wrap lp-narrow">
+            <SectionHead eyebrow="FAQ" title="Common questions" />
+            {FAQ.map(([question, answer]) => (
+              <details key={question} className="lp-faq">
+                <summary>{question}</summary>
+                <p>{answer}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+
+        <section className="lp-section">
+          <div className="lp-wrap lp-cta">
+            <h2>Start your next application with a plan</h2>
+            <p>Create an account and add your first role today.</p>
+            <Link to="/register" className="lp-btn lp-btn-light">Create free account <FaArrowRight aria-hidden="true" /></Link>
+          </div>
+        </section>
+      </main>
+
+      <footer className="lp-footer">
+        <div className="lp-wrap">
+          <strong>Tracktern AI</strong>
+          <span>Track applications. Prepare with proof.</span>
+          <nav aria-label="Footer">
+            <a href="#features">Features</a>
+            <Link to="/login">Login</Link>
+            <Link to="/register">Register</Link>
+          </nav>
         </div>
-      </section>
-
-      <section id="features" className="features-section">
-        <h2>Everything you need for placements</h2>
-
-        <div className="features-grid">
-          <div className="feature-card">
-            <FaBriefcase />
-            <h3>Track Applications</h3>
-            <p>Save company name, role, status, applied date, and notes.</p>
-          </div>
-
-          <div className="feature-card">
-            <FaMicrophoneAlt />
-            <h3>Interview Prep</h3>
-            <p>Organize interview notes and prepare for upcoming rounds.</p>
-          </div>
-
-          <div className="feature-card">
-            <FaRobot />
-            <h3>AI Assistant</h3>
-            <p>Future-ready AI help for resume review and interview practice.</p>
-          </div>
-
-          <div className="feature-card">
-            <FaChartLine />
-            <h3>Analytics</h3>
-            <p>Understand your progress with clean dashboard insights.</p>
-          </div>
-        </div>
-      </section>
-
-      <section id="preview" className="dashboard-preview-section">
-        <h2>Dashboard Preview</h2>
-
-        <div className="preview-table-card">
-          <div className="preview-row preview-title">
-            <span>Company</span>
-            <span>Role</span>
-            <span>Status</span>
-          </div>
-
-          <div className="preview-row">
-            <span>Google</span>
-            <span>Frontend Intern</span>
-            <b className="status applied">Applied</b>
-          </div>
-
-          <div className="preview-row">
-            <span>Amazon</span>
-            <span>React Developer</span>
-            <b className="status interview">Interview</b>
-          </div>
-
-          <div className="preview-row">
-            <span>Microsoft</span>
-            <span>SDE Intern</span>
-            <b className="status offer">Offer</b>
-          </div>
-        </div>
-      </section>
-
-      <section id="how" className="how-section">
-        <h2>How Tracktern AI Works</h2>
-
-        <div className="steps-grid">
-          <div className="step-card">
-            <span>1</span>
-            <h3>Add Applications</h3>
-            <p>Add every job or internship you apply for.</p>
-          </div>
-
-          <div className="step-card">
-            <span>2</span>
-            <h3>Track Progress</h3>
-            <p>Update status from applied to interview, offer, or rejected.</p>
-          </div>
-
-          <div className="step-card">
-            <span>3</span>
-            <h3>Get Organized</h3>
-            <p>Stay confident and prepared during placement season.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="cta-section">
-        <h2>Ready to manage your placement journey?</h2>
-        <Link to="/register" className="primary-btn">
-          Start Tracking Today
-        </Link>
-      </section>
-      </div>
-    </>
+      </footer>
+    </div>
   );
 }
 
