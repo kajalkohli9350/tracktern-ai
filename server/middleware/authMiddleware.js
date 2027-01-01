@@ -1,41 +1,19 @@
 const jwt = require("jsonwebtoken");
 
-const protect = async (req,res,next)=>{
+const protect = (req, res, next) => {
+  const [scheme, token] = (req.headers.authorization || "").split(" ");
 
- try{
-
-  const token =
-  req.headers.authorization
-  ?.split(" ")[1];
-
-  if(!token){
-
-   return res.status(401).json({
-    message:"No Token"
-   });
-
+  if (scheme !== "Bearer" || !token) {
+    return res.status(401).json({ message: "Please log in." });
   }
 
-  const decoded =
-  jwt.verify(
-   token,
-   process.env.JWT_SECRET
-  );
-
-  req.user = decoded;
+  try {
+    req.user = jwt.verify(token, process.env.JWT_SECRET);
+  } catch {
+    return res.status(401).json({ message: "Your session has ended. Please log in again." });
+  }
 
   next();
-
- }
-
- catch(error){
-
-  res.status(401).json({
-   message:"Unauthorized"
-  });
-
- }
-
-}
+};
 
 module.exports = protect;

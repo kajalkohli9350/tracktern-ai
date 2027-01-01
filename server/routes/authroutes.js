@@ -1,24 +1,10 @@
 const express = require("express");
-
-const {
-  registerUser,
-   loginUser
-} = require("../controllers/authController");
+const { registerUser, loginUser } = require("../controllers/authController");
+const { authLimit } = require("../middleware/limits");
 
 const router = express.Router();
-// Browser test route
-// router.get("/register", (req, res) => {
-//   res.send("Register API is working");
-// });
 
-router.post(
-  "/register",
-  registerUser
-);
-
-router.post(
-  "/login",
-  loginUser
-);
+router.post("/register", authLimit, registerUser);
+router.post("/login", authLimit, loginUser);
 
 module.exports = router;

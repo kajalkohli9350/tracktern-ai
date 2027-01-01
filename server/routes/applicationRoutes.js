@@ -1,45 +1,18 @@
-const express =
-require("express");
+const express = require("express");
+const protect = require("../middleware/authMiddleware");
+const applications = require("../controllers/applicationController");
+const { aiLimit } = require("../middleware/limits");
 
-const router =
-express.Router();
+const router = express.Router();
+router.use(protect);
 
-const protect =
-require("../middleware/authMiddleware");
+router.get("/", applications.getApplications);
+router.post("/add", aiLimit, applications.addApplication);
+router.get("/:id", applications.getApplication);
+router.put("/:id", applications.updateApplication);
+router.delete("/:id", applications.deleteApplication);
+router.post("/:id/restore", applications.restoreApplication);
+router.post("/:id/match", aiLimit, applications.matchApplication);
+router.post("/:id/suggestion", applications.applySuggestion);
 
-const {
- addApplication,getApplications , deleteApplication , updateApplication
-}
-=
-require(
-"../controllers/applicationController"
-);
-
-router.post(
-"/add",
-protect,
-addApplication
-);
-
-router.get(
-"/",
-protect,
-getApplications
-);
-
-router.get("/add", (req,res)=>{
-  res.send("Application Route Working");
-});
-router.delete(
- "/:id",
- protect,
- deleteApplication
-);
-
-router.put(
- "/:id",
- protect,
- updateApplication
-);
-
-module.exports=router;
+module.exports = router;
